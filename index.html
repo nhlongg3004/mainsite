@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thông báo ngừng phát hành Ngôi Sao Thời Trang</title>
+<meta name="description" content="Thông báo ngừng phát hành Ngôi Sao Thời Trang tại Việt Nam và chương trình hỗ trợ chuyển đổi sang Light and Night.">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+/* Trang tin tức "Thông báo ngừng phát hành" – theo bố cục trang tin Bomber VNG, đổi sang theme hồng NSTT.
+   Màu gốc PSD: #E64A72 (chữ chính), #C7375C (chữ đậm). */
+:root{color-scheme:light;--paper:#fffaf8;--ink:#5a3a40;--soft:#9a7a80;
+ --c1:#f9c6d8;--c2:#e64a72;--c3:#fdeef3;--c4:#c7375c;--line:color-mix(in srgb,var(--c2) 22%,transparent)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.7 Quicksand,system-ui,sans-serif;
+ background:#fbe3ea url(assets/bg/frame1.jpg) center top/cover fixed}
+body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(255,240,245,.55),rgba(255,240,245,.8));pointer-events:none;z-index:0}
+a{color:var(--c4)}
+img{max-width:100%}
+
+/* thanh đầu trang */
+.hdr{position:sticky;top:0;z-index:10;background:rgba(255,250,248,.92);backdrop-filter:blur(8px);border-bottom:2px dashed var(--line)}
+.hdr-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:24px;padding:8px 16px}
+.hdr img{height:44px;width:auto;display:block}
+.hdr nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.hdr nav a{font:700 14px Quicksand;color:var(--c4);text-decoration:none;padding:8px 14px;border-radius:20px}
+.hdr nav a:hover,.hdr nav a[aria-current]{background:var(--c3)}
+@media(max-width:640px){.hdr nav{display:none}}
+
+/* khung chính */
+.wrap{position:relative;z-index:1;max-width:1180px;margin:28px auto 60px;padding:0 16px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);margin-top:16px}.side{order:2}}
+
+/* cột trái */
+.side{display:flex;flex-direction:column;gap:20px;position:sticky;top:84px}
+@media(max-width:900px){.side{position:static}}
+.side-h{font:400 24px/1 "Grape Nuts",cursive;-webkit-text-stroke:1px currentColor;color:#fff;background:var(--c2);border-radius:24px;padding:12px 18px;text-align:center;box-shadow:0 3px 0 var(--c4)}
+.card{background:var(--paper);border:2px solid var(--c1);border-radius:16px;overflow:hidden;box-shadow:0 4px 12px rgba(90,58,64,.1)}
+.card .ph{aspect-ratio:16/9;display:grid;place-items:center;text-align:center;padding:8px;font:700 12px Quicksand;color:var(--c4);
+ background:repeating-linear-gradient(45deg,var(--c3) 0 10px,#fff 10px 20px);border-bottom:2px solid var(--c1)}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .bd{padding:10px 14px 12px}
+.card b{display:block;font:700 14.5px/1.4 Quicksand;color:var(--ink)}
+.card small{color:var(--soft);font-size:12.5px}
+.card a{text-decoration:none}
+.help{background:var(--paper);border:2px dashed var(--c2);border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.6}
+.help h3{margin:0 0 6px;font:700 15px Quicksand;color:var(--c4)}
+.help p{margin:4px 0}
+
+/* bài viết */
+.art{position:relative;background:var(--paper);border-radius:20px;padding:22px 40px 40px;box-shadow:6px 7px 0 color-mix(in srgb,var(--c2) 35%,#fff),0 12px 28px rgba(90,58,64,.14);overflow:hidden}
+@media(max-width:640px){.art{padding:16px 18px 28px;border-radius:16px}.art::after{width:130px;height:130px;right:-40px;top:-34px;opacity:.4}}
+.art::after{content:"";position:absolute;right:-50px;top:-46px;width:220px;height:220px;background:url(assets/flower1.png) center/contain no-repeat;opacity:.55;pointer-events:none;transform:scaleX(-1)}
+.crumb{position:relative;z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;color:var(--c2);padding-bottom:10px;border-bottom:2px solid var(--line)}
+.crumb a{color:var(--c2);text-decoration:none}
+.crumb i{font-style:normal;font-size:10px;opacity:.7}
+h1{position:relative;z-index:1;margin:22px 0 2px;font:800 clamp(24px,3.4vw,34px)/1.2 "Baloo 2",sans-serif;color:var(--c2);text-transform:uppercase;letter-spacing:.2px;text-wrap:balance}
+.date{font:700 15px Quicksand;color:var(--ink);margin-bottom:18px}
+.art p{margin:0 0 14px;text-align:justify}
+@media(max-width:640px){.art p{text-align:left}}
+.art h2{margin:28px 0 10px;font:800 22px/1.3 "Baloo 2",sans-serif;color:var(--c4);display:flex;align-items:center;gap:8px}
+.art h2::before{content:"";flex:none;width:26px;height:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23e64a72' d='M12 2l2.6 6.6L21 9.3l-5 4.4 1.5 6.8L12 17l-5.5 3.5L8 13.7 3 9.3l6.4-.7z'/%3E%3C/svg%3E") center/contain no-repeat}
+.greet{font-weight:700;color:var(--c4)}
+
+/* lộ trình */
+.road{list-style:none;margin:6px 0 18px;padding:0;position:relative}
+.road::before{content:"";position:absolute;left:11px;top:10px;bottom:10px;width:2px;background:repeating-linear-gradient(var(--c2) 0 6px,transparent 6px 11px)}
+.road li{position:relative;padding:0 0 14px 38px}
+.road li::before{content:"";position:absolute;left:3px;top:6px;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--c2)}
+.road b{color:var(--ink)}
+.road .hot{color:#e2342b;font-weight:700}
+
+
+/* hộp quyền lợi */
+.perk{background:var(--c3);border:2px solid var(--c1);border-radius:16px;padding:16px 20px 6px;margin:6px 0 18px}
+.perk ul{margin:0;padding:0;list-style:none}
+.perk li{position:relative;padding:0 0 10px 26px}
+.perk li::before{content:"♥";position:absolute;left:2px;top:0;color:var(--c2)}
+.cta{display:inline-flex;align-items:center;gap:8px;margin:4px 0 18px;font:700 15px Quicksand;text-decoration:none;background:var(--c2);color:#fff;border-radius:24px;padding:11px 22px;box-shadow:0 3px 0 var(--c4)}
+.cta:hover{filter:brightness(1.05)}
+.cta:focus-visible,.hdr nav a:focus-visible{outline:3px solid var(--c4);outline-offset:2px}
+.sign{margin-top:26px;text-align:right;font-weight:700;color:var(--c4)}
+.sign span{display:block;font:400 26px/1.2 "Grape Nuts",cursive;-webkit-text-stroke:1px currentColor}
+
+/* Mumu nổi góc phải (desktop) */
+.mascot{position:fixed;right:max(8px,calc((100vw - 1180px)/2 - 150px));bottom:16px;width:120px;z-index:2;pointer-events:none;
+ filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 6px 10px rgba(90,58,64,.25))}
+@media(max-width:1460px){.mascot{display:none}}
+
+.ft{position:relative;z-index:1;text-align:center;font-size:13px;color:var(--soft);padding:0 16px 30px}
+.ft img{height:34px;width:auto;opacity:.9}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <a href="#"><img src="assets/logo.png" alt="Nikki Ngôi Sao Thời Trang"></a>
+    <nav aria-label="Điều hướng">
+      <a href="#">Trang chủ</a>
+      <a href="#" aria-current="page">Tin tức</a>
+      <a href="#">Sự kiện</a>
+      <a href="#">Hỗ trợ</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <aside class="side">
+    <div class="side-h">Sự kiện hot</div>
+    <!-- ASSET: banner 16:9 của chương trình chuyển đổi sang Light and Night -->
+    <div class="card"><a href="#chuyen-doi">
+      <div class="ph">Banner chương trình chuyển đổi<br>sang Light and Night (16:9)</div>
+      <div class="bd"><b>Hành trang mới cùng Light and Night</b><small>05/10/2026</small></div>
+    </a></div>
+    <!-- ASSET: banner 16:9 của bài thông báo / tri ân -->
+    <div class="card"><a href="#">
+      <div class="ph">Banner tri ân Nhà Thiết Kế (16:9)</div>
+      <div class="bd"><b>Thông báo ngừng phát hành Ngôi Sao Thời Trang</b><small>01/10/2026</small></div>
+    </a></div>
+    <div class="help">
+      <h3>Cần hỗ trợ?</h3>
+      <p>Hotline: <b>[hotline CSKH]</b></p>
+      <p>Trang hỗ trợ: <a href="#">[link trang hỗ trợ]</a></p>
+      <p>Fanpage: <a href="#">Ngôi Sao Thời Trang</a></p>
+    </div>
+  </aside>
+
+  <main class="art">
+    <div class="crumb"><a href="#" aria-label="Trang chủ">⌂</a><i>▶</i><a href="#">Tin tức</a><i>▶</i><span>Thông báo ngừng phát hành Ngôi Sao Thời Trang</span></div>
+    <h1>Thông báo ngừng phát hành Ngôi Sao Thời Trang</h1>
+    <div class="date">01-10-2026</div>
+
+    <p class="greet">Thân gửi các Nhà Thiết Kế,</p>
+
+    <p>Lời đầu tiên, Mumu cùng Ban Điều Hành Ngôi Sao Thời Trang xin gửi lời cảm ơn chân thành nhất đến tình cảm và sự gắn bó của tất cả các Nhà Thiết Kế trong suốt chặng đường vừa qua. Từ những bộ trang phục đầu tiên còn bỡ ngỡ, những lần dốc hết tâm huyết cho một trận đấu phối đồ, cho đến những mùa sự kiện rực rỡ cùng bạn bè – mỗi kỷ niệm ấy đều là món quà quý giá mà các Nhà Thiết Kế trên khắp mọi miền đất nước đã cùng nhau tạo nên.</p>
+
+    <p>Trong thời gian qua, BĐH đã luôn nỗ lực phối hợp và tìm kiếm các phương án để duy trì hoạt động của sản phẩm, với mong muốn tiếp tục mang đến những trải nghiệm tốt nhất cho cộng đồng. Tuy nhiên, do thay đổi về kế hoạch và định hướng của sản phẩm tại thị trường Việt Nam, BĐH không còn đủ điều kiện cần thiết để tiếp tục duy trì và vận hành sản phẩm trong thời gian tới. Vì vậy, <b>Ngôi Sao Thời Trang sẽ chính thức khép lại hành trình tại Việt Nam.</b></p>
+
+    <h2>Lộ trình ngừng vận hành</h2>
+    <p>Lộ trình ngừng vận hành sản phẩm như sau, mong các Nhà Thiết Kế dành chút thời gian chuẩn bị:</p>
+    <ol class="road">
+      <li><b>02/10/2026:</b> Đóng cổng nạp, gỡ ứng dụng trên App Store &amp; Google Play.</li>
+      <li class="hot"><b class="hot">05/10/2026:</b> Mở chương trình hỗ trợ chuyển đổi sang Light and Night. Thông tin chi tiết: <a href="#chuyen-doi">XEM TẠI ĐÂY</a></li>
+      <li><b>30/11/2026:</b> Ngừng toàn bộ sự kiện trong game.</li>
+      <li><b>31/12/2026:</b> Chính thức ngừng phát hành sản phẩm, đóng toàn bộ máy chủ.</li>
+    </ol>
+
+    <h2 id="chuyen-doi">Chương trình hỗ trợ chuyển đổi sang Light and Night</h2>
+    <p>Nhằm bảo đảm quyền lợi và giúp các Nhà Thiết Kế tiếp tục hành trình cùng các sản phẩm của VNGGames, BĐH triển khai chương trình hỗ trợ chuyển sang tựa game <b>Light and Night</b> với các quyền lợi sau:</p>
+    <div class="perk">
+      <ul>
+        <li>Chương trình tri ân dành riêng cho cộng đồng Ngôi Sao Thời Trang khi tham gia trải nghiệm Light and Night.</li>
+        <li>Giftcode và các gói quà tặng ingame đặc biệt, giúp Nhà Thiết Kế có thêm tài nguyên để bắt đầu hành trình mới.</li>
+        <li>Hỗ trợ trong quá trình đăng ký, liên kết tài khoản và làm quen với các nội dung, tính năng của Light and Night.</li>
+        <li>Chính sách ưu đãi, điều kiện nhận quà và thời gian áp dụng sẽ được thông báo đầy đủ qua các kênh truyền thông chính thức.</li>
+        <li>Bộ phận Chăm sóc khách hàng luôn sẵn sàng tiếp nhận, giải đáp và hỗ trợ xử lý mọi vấn đề phát sinh trong quá trình chuyển đổi.</li>
+      </ul>
+    </div>
+    <a class="cta" href="#">Xem chi tiết chương trình chuyển đổi ›</a>
+
+    <h2>Hỗ trợ &amp; giải đáp</h2>
+    <p>Mọi thắc mắc trong quá trình ngừng vận hành và chuyển đổi, các Nhà Thiết Kế vui lòng liên hệ bộ phận Chăm sóc khách hàng qua Hotline <b>[hotline CSKH]</b>, trang <a href="#">[link trang hỗ trợ]</a> hoặc Fanpage chính thức của Ngôi Sao Thời Trang để được hỗ trợ kịp thời.</p>
+
+    <p>Một lần nữa, BĐH xin chân thành cảm ơn và xin lỗi vì sự bất tiện này. Dù hành trình tại Ngôi Sao Thời Trang khép lại, hy vọng những bộ trang phục, những người bạn và những kỷ niệm đẹp sẽ luôn được các Nhà Thiết Kế cất giữ. Hẹn gặp lại các bạn ở một hành trình mới!</p>
+
+    <div class="sign">Trân trọng,<span>BĐH Ngôi Sao Thời Trang</span></div>
+  </main>
+</div>
+
+<img class="mascot" src="assets/npc/mumu-full.png" alt="">
+
+<footer class="ft">
+  <img src="assets/logo.png" alt="Nikki Ngôi Sao Thời Trang">
+  <div>© VNGGames. Hình ảnh nhân vật thuộc bản quyền của nhà phát triển.</div>
+</footer>
+
+</body>
+</html>
