@@ -29,15 +29,9 @@ img{max-width:100%}
 @media(max-width:640px){.hdr nav{display:none}}
 
 /* khung chính */
-.wrap{position:relative;z-index:1;max-width:1180px;margin:28px auto 60px;padding:0 16px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:start}
-@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);margin-top:16px}.side{order:2}}
+.wrap{position:relative;z-index:1;max-width:920px;margin:28px auto 60px;padding:0 16px}
+@media(max-width:640px){.wrap{margin-top:16px}}
 
-/* cột trái */
-.side{display:flex;flex-direction:column;gap:20px;position:sticky;top:84px}
-@media(max-width:900px){.side{position:static}}
-.help{background:var(--paper);border:2px dashed var(--c2);border-radius:16px;padding:14px 16px;font-size:14px;line-height:1.6}
-.help h3{margin:0 0 6px;font:700 15px Quicksand;color:var(--c4)}
-.help p{margin:4px 0}
 
 /* bài viết */
 .art{position:relative;background:var(--paper);border-radius:20px;padding:22px 40px 40px;box-shadow:6px 7px 0 color-mix(in srgb,var(--c2) 35%,#fff),0 12px 28px rgba(90,58,64,.14);overflow:hidden}
@@ -75,9 +69,9 @@ h1{position:relative;z-index:1;margin:22px 0 2px;font:800 clamp(24px,3.4vw,34px)
 .sign span{display:block;font:400 26px/1.2 "Grape Nuts",cursive;-webkit-text-stroke:1px currentColor}
 
 /* Mumu nổi góc phải (desktop) */
-.mascot{position:fixed;right:max(8px,calc((100vw - 1180px)/2 - 150px));bottom:16px;width:120px;z-index:2;pointer-events:none;
+.mascot{position:fixed;right:max(8px,calc((100vw - 920px)/2 - 150px));bottom:16px;width:120px;z-index:2;pointer-events:none;
  filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 6px 10px rgba(90,58,64,.25))}
-@media(max-width:1460px){.mascot{display:none}}
+@media(max-width:1220px){.mascot{display:none}}
 
 .ft{position:relative;z-index:1;text-align:center;font-size:13px;color:var(--soft);padding:0 16px 30px}
 .ft img{height:34px;width:auto;opacity:.9}
@@ -98,15 +92,6 @@ h1{position:relative;z-index:1;margin:22px 0 2px;font:800 clamp(24px,3.4vw,34px)
 </header>
 
 <div class="wrap">
-  <aside class="side">
-    <div class="help">
-      <h3>Cần hỗ trợ?</h3>
-      <p>Hotline: <b>[hotline CSKH]</b></p>
-      <p>Trang hỗ trợ: <a href="#">[link trang hỗ trợ]</a></p>
-      <p>Fanpage: <a href="#">Ngôi Sao Thời Trang</a></p>
-    </div>
-  </aside>
-
   <main class="art">
     <div class="crumb"><a href="#" aria-label="Trang chủ">⌂</a><i>▶</i><a href="#">Tin tức</a><i>▶</i><span>Thông báo ngừng phát hành Ngôi Sao Thời Trang</span></div>
     <h1>Thông báo ngừng phát hành Ngôi Sao Thời Trang</h1>
